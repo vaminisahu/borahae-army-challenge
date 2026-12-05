@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3edff">
+  <meta name="description" content="BORAHAE — an unofficial bilingual BTS ARMY quiz and level-up fan project.">
+  <title>BORAHAE — The ARMY Challenge</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="BORAHAE home"><span class="brand-mark">💜</span><span>BORAHAE</span></a>
+    <div class="top-actions">
+      <button class="ghost small" id="languageBtn" type="button">हिंदी</button>
+      <button class="avatar" id="profileShortcut" type="button" aria-label="Profile">A</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero panel">
+      <div class="hero-copy">
+        <span class="eyebrow" data-en="UNOFFICIAL FAN PROJECT · OT7" data-hi="अनऑफिशियल फैन प्रोजेक्ट · OT7">UNOFFICIAL FAN PROJECT · OT7</span>
+        <h1 data-en="Every ARMY has a story." data-hi="हर ARMY की अपनी कहानी है।">Every ARMY has a story.</h1>
+        <p data-en="Test your BTS knowledge, unlock levels and celebrate your ARMY journey." data-hi="अपनी BTS जानकारी परखो, लेवल अनलॉक करो और अपनी ARMY जर्नी सेलिब्रेट करो।">Test your BTS knowledge, unlock levels and celebrate your ARMY journey.</p>
+        <div class="hero-actions">
+          <button class="primary" id="startBtn" data-en="Start the challenge" data-hi="चैलेंज शुरू करें">Start the challenge</button>
+          <button class="secondary" id="dailyBtn" data-en="Daily challenge" data-hi="डेली चैलेंज">Daily challenge</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="purple-heart">💜</div>
+        <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+        <div class="art-caption">BORᗩHᗩE</div>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Your progress">
+      <article class="stat-card"><span class="stat-icon">⚡</span><div><strong id="xpValue">0</strong><small data-en="Total XP" data-hi="कुल XP">Total XP</small></div></article>
+      <article class="stat-card"><span class="stat-icon">🏆</span><div><strong id="levelValue">1 / 7</strong><small data-en="Current level" data-hi="मौजूदा लेवल">Current level</small></div></article>
+      <article class="stat-card"><span class="stat-icon">✓</span><div><strong id="quizValue">0</strong><small data-en="Quizzes passed" data-hi="पास क्विज़">Quizzes passed</small></div></article>
+    </section>
+
+    <section class="section-head">
+      <div><span class="eyebrow" data-en="YOUR JOURNEY" data-hi="तुम्हारी जर्नी">YOUR JOURNEY</span><h2 data-en="ARMY Levels" data-hi="ARMY लेवल्स">ARMY Levels</h2></div>
+      <span class="muted" id="progressLabel">0% complete</span>
+    </section>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <section class="levels-grid" id="levelsGrid"></section>
+
+    <section class="content-grid">
+      <article class="panel feature-card">
+        <div class="section-head compact"><div><span class="eyebrow" data-en="EXPLORE" data-hi="एक्सप्लोर करें">EXPLORE</span><h2 data-en="Member Quiz" data-hi="मेंबर क्विज़">Member Quiz</h2></div><span class="feature-emoji">🎤</span></div>
+        <p data-en="Choose a member and explore a dedicated quiz collection. More questions will be added in future updates." data-hi="किसी मेंबर को चुनो और उसका खास क्विज़ खेलो। आगे के अपडेट में और सवाल जोड़े जाएँगे।">Choose a member and explore a dedicated quiz collection. More questions will be added in future updates.</p>
+        <div class="member-pills" id="memberPills"></div>
+      </article>
+      <article class="panel feature-card">
+        <div class="section-head compact"><div><span class="eyebrow" data-en="YOUR ACHIEVEMENTS" data-hi="तुम्हारी उपलब्धियाँ">YOUR ACHIEVEMENTS</span><h2 data-en="Certificates" data-hi="सर्टिफिकेट">Certificates</h2></div><span class="feature-emoji">🎖️</span></div>
+        <p data-en="Pass a level to earn a certificate. You can print or save it as a PDF." data-hi="लेवल पास करके सर्टिफिकेट पाओ। इसे प्रिंट या PDF के रूप में सेव कर सकते हो।">Pass a level to earn a certificate. You can print or save it as a PDF.</p>
+        <button class="secondary full" id="certificatesBtn" data-en="View my certificates" data-hi="मेरे सर्टिफिकेट देखें">View my certificates</button>
+      </article>
+    </section>
+
+    <section class="panel profile-panel" id="profilePanel">
+      <div class="section-head compact"><div><span class="eyebrow" data-en="ARMY PROFILE" data-hi="ARMY प्रोफाइल">ARMY PROFILE</span><h2 data-en="Your dashboard" data-hi="तुम्हारा डैशबोर्ड">Your dashboard</h2></div><span class="feature-emoji">🌷</span></div>
+      <form id="profileForm" class="profile-form">
+        <label><span data-en="Display name" data-hi="डिस्प्ले नाम">Display name</span><input id="playerName" maxlength="24" placeholder="Your ARMY name" autocomplete="nickname"></label>
+        <button class="primary" type="submit" data-en="Save profile" data-hi="प्रोफाइल सेव करें">Save profile</button>
+      </form>
+      <p class="muted tiny" data-en="This starter version saves progress only in this browser on this device. Online accounts and global leaderboards are not connected yet." data-hi="इस शुरुआती वर्जन में प्रोग्रेस सिर्फ इसी डिवाइस के इसी ब्राउज़र में सेव होती है। ऑनलाइन अकाउंट और ग्लोबल लीडरबोर्ड अभी जुड़े नहीं हैं।">This starter version saves progress only in this browser on this device. Online accounts and global leaderboards are not connected yet.</p>
+    </section>
+
+    <footer>
+      <p><strong>BORAHAE 💜</strong> <span data-en="is an unofficial fan-made project and is not affiliated with BTS, BIGHIT MUSIC or HYBE." data-hi="एक अनऑफिशियल फैन-मेड प्रोजेक्ट है; इसका BTS, BIGHIT MUSIC या HYBE से आधिकारिक संबंध नहीं है।">is an unofficial fan-made project and is not affiliated with BTS, BIGHIT MUSIC or HYBE.</span></p>
+      <p class="tiny">Made with 💜 for ARMY · Please respect artists' copyrights and trademarks.</p>
+    </footer>
+  </main>
+
+  <dialog id="quizDialog" class="modal">
+    <div class="modal-top"><span class="eyebrow" id="quizEyebrow">LEVEL 1</span><button class="icon-btn" data-close="quizDialog" aria-label="Close">✕</button></div>
+    <div class="quiz-progress"><div id="quizProgressFill"></div></div>
+    <h2 id="questionTitle">Question</h2>
+    <p class="muted" id="questionCounter"></p>
+    <div id="answerOptions" class="answer-list"></div>
+    <p id="answerFeedback" class="feedback" aria-live="polite"></p>
+    <button class="primary full" id="nextQuestionBtn" disabled>Next</button>
+  </dialog>
+
+  <dialog id="resultDialog" class="modal result-modal">
+    <div class="result-symbol">💜</div><span class="eyebrow" data-en="CHALLENGE COMPLETE" data-hi="चैलेंज पूरा हुआ">CHALLENGE COMPLETE</span>
+    <h2 id="resultTitle">Well done, ARMY!</h2><p id="resultText"></p>
+    <div class="result-actions"><button class="primary" id="resultCertBtn">Get certificate</button><button class="secondary" data-close="resultDialog">Close</button></div>
+  </dialog>
+
+  <dialog id="certDialog" class="modal certificate-modal">
+    <div class="modal-top"><span class="eyebrow">BORAHAE · CERTIFICATE</span><button class="icon-btn" data-close="certDialog" aria-label="Close">✕</button></div>
+    <div class="certificate" id="certificate">
+      <div class="cert-kicker">BORAHAE · THE ULTIMATE ARMY CHALLENGE</div>
+      <div class="cert-heart">💜</div>
+      <h2>Certificate of Achievement</h2>
+      <p>This certificate is proudly presented to</p>
+      <h3 id="certName">ARMY</h3>
+      <p>for completing</p>
+      <h4 id="certLevel">BABY ARMY</h4>
+      <div class="cert-footer"><span>ARMY KNOWLEDGE JOURNEY</span><span id="certDate"></span></div>
+    </div>
+    <button class="primary full" id="printCertBtn">Print / Save as PDF</button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
