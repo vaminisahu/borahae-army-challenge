@@ -88,7 +88,12 @@ function finishQuiz(){
  document.getElementById("resultDialog").showModal()
 }
 function openCertificate(i){const cert=state.certificates[i];if(!cert){alert(t("No certificates yet. Pass a level first!","अभी कोई सर्टिफिकेट नहीं है। पहले कोई लेवल पास करो!"));return}showCertificate(cert)}
-function showCertificate(cert){document.getElementById("certName").textContent=state.name||"ARMY";document.getElementById("certLevel").textContent=cert.level.toUpperCase();document.getElementById("certDate").textContent=cert.date;document.getElementById("certDialog").showModal()}
+
+function showCertificate(cert){
+ document.getElementById("certName").textContent=state.name||"ARMY";
+ document.getElementById("certLevel").textContent=levels[cert.level]?.name||cert.level;
+ document.getElementById("certDate").textContent=cert.date;
+ document.getElementById("certDialog").showModal();}
 document.getElementById("nextQuestionBtn").addEventListener("click",()=>{if(questionIndex<activeQuestions.length-1){questionIndex++;showQuestion()}else finishQuiz()});
 document.getElementById("startBtn").addEventListener("click",()=>{const next=levels.findIndex((_,i)=>!state.passed.includes(i));startQuiz(next<0?6:next)});
 document.getElementById("dailyBtn").addEventListener("click",()=>startMemberQuiz("V"));
@@ -98,6 +103,6 @@ document.getElementById("profileForm").addEventListener("submit",e=>{e.preventDe
 document.getElementById("certificatesBtn").addEventListener("click",()=>{if(!state.certificates.length){alert(t("Pass a level to earn your first certificate.","पहला सर्टिफिकेट पाने के लिए एक लेवल पास करो।"));return}const list=state.certificates.map((c,i)=>`${i+1}. ${c.level} — ${c.date}`).join("\n");const pick=prompt(t("Your certificates:\n","तुम्हारे सर्टिफिकेट:\n")+list+t("\nEnter certificate number to open:","\nखोलने के लिए नंबर डालो:"));const idx=Number(pick)-1;if(Number.isInteger(idx)&&idx>=0&&idx<state.certificates.length)openCertificate(idx)});
 document.getElementById("resultCertBtn").addEventListener("click",()=>{document.getElementById("resultDialog").close();const cert=state.certificates.find(c=>c.level===levels[lastEarnedLevel].name);if(cert)showCertificate(cert)});
 document.getElementById("printCertBtn").addEventListener("click",()=>window.print());
-document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.close).close()));
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.close).closíe()));
 applyLanguage();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
